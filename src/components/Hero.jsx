@@ -1,136 +1,135 @@
-import { useEffect, useState } from "react";
-import { FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
+import { Link } from "react-router-dom";
+import { FaRupeeSign, FaUserTie, FaMapMarkedAlt, FaHeadset } from "react-icons/fa";
 import Packages from "./Packages";
+import Gallery from "./Gallery";
+import VideoShowcase from "./VideoShowcase";
+import Services from "./Services";
+import FleetPreview from "./FleetPreview";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import CountUp from "./CountUp";
+import Mountains from "./Mountains";
+import { waLink } from "../config/site";
+
+const places = [
+  { name: "Himachal", img: "/images/Himachal2.jpg" },
+  { name: "Jammu & Kashmir", img: "/images/j.jpg" },
+  { name: "Ladakh", img: "/images/ladakh.jpg" },
+  { name: "Uttarakhand", img: "/images/UTTARAKHAND.jpg" },
+  { name: "Rajasthan", img: "/images/rajasthan.jpg" },
+];
+
+const reasons = [
+  [FaRupeeSign, "Transparent pricing", "Affordable rates with no hidden costs."],
+  [FaUserTie, "Experienced drivers", "Trusted drivers who know the mountain roads."],
+  [FaMapMarkedAlt, "Customised itineraries", "Plans built around your budget and travel dates."],
+  [FaHeadset, "24/7 support", "Reach us by call or WhatsApp throughout your trip."],
+];
+
+const steps = [
+  ["Send an enquiry", "Tell us your destination, travel dates and group size."],
+  ["Get your plan and quote", "We reply with an itinerary and a clear price."],
+  ["Confirm and travel", "Once confirmed, we take care of the journey."],
+];
+
+const stats = [
+  ["500+", "Trips completed"],
+  ["300+", "Happy clients"],
+  ["10+", "Destinations"],
+  ["24/7", "Customer support"],
+];
 
 export default function Hero() {
-  const images = [
-    "/images/Himachal1.jpg",
-    "/images/Himachal2.jpg",
-    "/images/Himachal3.jpg",
-    "/images/Himachal4.jpg",
-  ];
-
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <div className="w-full text-black">
-
-      {/* 🔥 Carousel */}
-      <div className="w-full flex justify-center mt-4">
-        <div className="relative w-[98%] sm:w-[95%] md:w-[90%] lg:w-[85%] h-[340px] sm:h-[420px] md:h-[480px] lg:h-[580px] rounded-xl overflow-hidden shadow-lg">
-          
-          {/* background */}
-          <img
-            src={images[index]}
-            alt="bg"
-            className="absolute inset-0 w-full h-full object-cover scale-110 brightness-110 contrast-110"
-          />
-
-          {/* main image */}
-          <img
-            src={images[index]}
-            alt="Himachal"
-            className="relative w-full h-full object-cover brightness-110 contrast-110"
-          />
-
-          {/* text center */}
-          <div className="absolute inset-0 flex items-end justify-center pb-6">
-            <h1 className="text-xl sm:text-3xl md:text-5xl font-extrabold text-white drop-shadow-2xl">
-              Himachal Pradesh
-            </h1>
+    <>
+      <section className="relative z-10 -mt-10 px-4">
+        <Reveal variant="pop">
+          <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-xl border border-line grid grid-cols-2 md:grid-cols-4 md:divide-x divide-line">
+            {stats.map(([n, l]) => (
+              <div key={l} className="py-6 px-4 text-center">
+                <p className="font-serif text-3xl md:text-4xl font-bold text-pine"><CountUp value={n} /></p>
+                <p className="text-sm text-ink/70 mt-1">{l}</p>
+              </div>
+            ))}
           </div>
+        </Reveal>
+      </section>
 
+      <section id="destinations" className="scroll-mt-24 max-w-7xl mx-auto px-4 pt-20 pb-20">
+        <SectionHeading eyebrow="Explore" title="Popular destinations" text="From green valleys to high mountain passes, choose where your next journey begins." />
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-6 gap-4">
+          {places.map((p, i) => (
+            <Reveal key={p.name} variant="pop" delay={i * 90} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+              <div className="lift group relative overflow-hidden rounded-xl h-56 md:h-72">
+                <img src={p.img} alt={p.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-pine-dark/70 via-transparent to-transparent" />
+                <p className="absolute bottom-4 left-4 text-white font-serif text-xl font-semibold">{p.name}</p>
+                <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-pine transition-all duration-300 group-hover:bg-saffron group-hover:text-ink group-hover:translate-x-1">→</span>
+              </div>
+            </Reveal>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* 🔥 Destinations */}
-   {/* 🔥 Destinations */}
-<div id="destinations" className="scroll-mt-24 w-full flex justify-center mt-6">
-  <div className="w-[98%] sm:w-[95%] md:w-[90%] lg:w-[85%]">
+      <Packages />
 
-    {/* Top 4 images */}
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <Services />
 
-      {[
-        { name: "Jammu", img: "/images/j.jpg" },
-        { name: "Ladakh", img: "/images/ladakh.jpg" },
-        { name: "Uttarakhand", img: "/images/UTTARAKHAND.jpg" },
-        { name: "Rajasthan", img: "/images/rajasthan.jpg" },
-      ].map((item, i) => (
-        <div key={i} className="relative rounded-lg overflow-hidden group cursor-pointer">
-          <img
-            src={item.img}
-            alt={item.name}
-            className="w-full h-40 sm:h-52 md:h-64 lg:h-72 object-cover brightness-110 contrast-110 transition duration-500 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 flex items-end justify-center pb-2">
-            <p className="text-xs sm:text-sm md:text-lg font-semibold text-white drop-shadow-md">
-              {item.name}
-            </p>
+      <FleetPreview />
+
+      <VideoShowcase />
+
+      <Gallery />
+
+      <section className="bg-white border-y border-line">
+        <div className="max-w-7xl mx-auto px-4 py-20">
+          <SectionHeading eyebrow="Why us" title="Why travellers choose us" />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {reasons.map(([Icon, t, d], i) => (
+              <Reveal key={t} variant="pop" delay={i * 100} className="h-full">
+                <div className="lift group h-full rounded-xl border border-line border-t-4 border-t-saffron bg-snow p-6">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-pine text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"><Icon /></span>
+                  <h3 className="mt-4 font-semibold text-lg">{t}</h3>
+                  <p className="mt-1 text-sm text-ink/70">{d}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
-      ))}
+      </section>
 
-    </div>
-
-    {/* 4 Dham */}
-    <div className="mt-6">
-      <div className="relative w-full rounded-xl overflow-hidden shadow-lg">
-
-        <img
-          src="/images/4_dham.jpg"
-          alt="4 Dham Yatra"
-          className="w-full h-72 sm:h-96 md:h-[480px] lg:h-[560px] object-cover"
-        />
-
-        <div className="absolute inset-0 flex items-end justify-center pb-3">
-         <h2 className="text-lg sm:text-2xl md:text-4xl font-extrabold text-white drop-shadow-2xl">
-            4 Dham Yatra
-          </h2>
+      <section className="max-w-7xl mx-auto px-4 py-20">
+        <SectionHeading eyebrow="Simple process" title="How booking works" />
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          {steps.map(([t, d], i) => (
+            <Reveal key={t} variant="pop" delay={i * 120} className="h-full">
+              <div className="lift relative h-full overflow-hidden rounded-xl border border-line bg-white p-6">
+                <span className="absolute -right-2 -top-4 font-serif text-8xl font-bold text-pine/5">{i + 1}</span>
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-pine text-white font-semibold">{i + 1}</span>
+                <h3 className="relative mt-4 text-lg font-semibold">{t}</h3>
+                <p className="relative mt-1 text-sm text-ink/70">{d}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
+      </section>
 
-      </div>
-    </div>
-
-  </div>
-</div>
-<Packages />
-      {/* 🔥 Social */}
-      <div className="flex items-center justify-center gap-8 pt-6">
-
-<a href="https://www.instagram.com/himal_ayantourandtravel" target="_blank">
-  <FaInstagram className="text-3xl sm:text-4xl md:text-5xl cursor-pointer hover:scale-110 hover:text-pink-500 transition" />
-</a>
-
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=himalayantravel9@gmail.com" target="_blank">
-  <MdEmail className="text-3xl sm:text-4xl md:text-5xl cursor-pointer hover:scale-110 hover:text-red-400 transition" />
-</a>
-
-<a href="https://wa.me/917018546930" target="_blank">
-  <FaWhatsapp className="text-3xl sm:text-4xl md:text-5xl cursor-pointer hover:scale-110 hover:text-green-500 transition" />
-</a>
-
-</div>
-
-      {/* 🔥 End Text */}
-      <div className="w-full text-center mt-8 pb-6 px-4">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-black">
-          Let’s Make Your Journey Unforgettable ✈️
-        </h2>
-
-        <p className="text-sm sm:text-base text-gray-600 mt-2">
-          Travel with comfort, explore with freedom, and create memories for life.
-        </p>
-      </div>
-
-    </div>
+      <section className="relative overflow-hidden bg-gradient-to-br from-pine-dark to-pine text-white">
+        <div className="dots absolute inset-0" />
+        <Reveal>
+          <div className="relative max-w-7xl mx-auto px-4 pt-16 pb-32 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-semibold">Planning your next trip?</h2>
+              <p className="mt-2 text-white/80">Share your dates and destination, and we will send you a plan and quote.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/booking" className="tap btn-shine bg-saffron text-ink font-semibold px-7 py-3 rounded-md">Book a trip</Link>
+              <a href={waLink()} target="_blank" rel="noreferrer" className="tap border border-white/60 px-7 py-3 rounded-md font-semibold hover:bg-white/10">WhatsApp us</a>
+            </div>
+          </div>
+        </Reveal>
+        <Mountains className="absolute bottom-0 inset-x-0 w-full h-16 md:h-24 text-ink" />
+      </section>
+    </>
   );
 }

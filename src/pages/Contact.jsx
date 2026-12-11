@@ -1,7 +1,10 @@
+import usePageMeta from "../hooks/usePageMeta";
+import { waLink } from "../config/site";
 import { useState } from "react";
 import { FaInstagram, FaWhatsapp, FaPhone } from "react-icons/fa";
 
 export default function Contact() {
+  usePageMeta("Contact us", "Call, WhatsApp or message us to plan your Himachal, Ladakh, Kashmir or Char Dham trip.");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -21,26 +24,21 @@ Name: ${form.name}
 Email: ${form.email}
 Message: ${form.message}`;
 
-    const url = `https://wa.me/917018546930?text=${encodeURIComponent(text)}`;
+    const url = waLink(text);
 
     window.open(url, "_blank");
   };
 
   return (
-    <div className="w-full flex justify-center px-4 py-10 pt-24">
+    <div className="w-full flex justify-center px-4 py-10 pt-12">
       <div className="w-full max-w-6xl">
-
-        {/* Heading */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8">
-          Contact Us
-        </h1>
 
         <div className="grid md:grid-cols-2 gap-8">
 
           {/* Form */}
           <form
             onSubmit={handleSubmit}
-            className="bg-white rounded-xl shadow-lg p-6 space-y-4"
+            className="bg-white rounded-lg border border-line p-6 space-y-4"
           >
 
             <input
@@ -69,7 +67,7 @@ Message: ${form.message}`;
 
             <button
               type="submit"
-              className="w-full bg-green-500 text-white py-3 rounded hover:bg-green-600 transition"
+              className="tap btn-shine w-full bg-pine text-white font-semibold py-3 rounded-md hover:bg-pine-dark transition hover:bg-green-600 transition"
             >
               Send on WhatsApp
             </button>
@@ -81,8 +79,8 @@ Message: ${form.message}`;
 
             {/* Phone */}
             <div className="flex items-center gap-3">
-              <FaPhone className="text-xl text-blue-600" />
-              <a href="tel:7018546930" className="text-gray-700 hover:text-blue-600">
+              <FaPhone className="text-xl text-pine" />
+              <a href="tel:7018546930" className="text-gray-700 hover:text-pine">
                 7018546930
               </a>
             </div>
@@ -91,7 +89,7 @@ Message: ${form.message}`;
             <div className="flex items-center gap-3">
               <FaWhatsapp className="text-xl text-green-500" />
               <a
-                href="https://wa.me/917018546930"
+                href={waLink()}
                 target="_blank"
                 className="text-gray-700 hover:text-green-600"
               >
@@ -113,7 +111,7 @@ Message: ${form.message}`;
 
             <p className="text-gray-600 mt-4">
               Feel free to reach out for bookings, queries, or custom travel plans.
-              We’re here to make your journey smooth and memorable ✈️
+              We’re here to make your journey smooth and memorable
             </p>
 
           </div>

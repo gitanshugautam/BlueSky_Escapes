@@ -1,81 +1,49 @@
+import { Link } from "react-router-dom";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import { SITE, waLink } from "../config/site";
 
 export default function Footer() {
+  const link = "text-white/70 hover:text-white transition";
   return (
-    <div className="w-full bg-gradient-to-r from-gray-900 via-black to-gray-900 text-white mt-12">
-
-      <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-
-        {/* Brand */}
+    <footer className="bg-ink text-white mt-0">
+      <div className="max-w-7xl mx-auto px-4 py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <h1 className="text-xl font-bold tracking-wide">
-            Himalayan Travels
-          </h1>
-          <p className="text-sm text-gray-400 mt-3 leading-relaxed">
-            Explore the beauty of India with comfort and trust.  
-            Your Dream Destination, Our Responsibility 🌄
-          </p>
+          <div className="flex items-center gap-3"><img src="/images/logo.jpg" alt="" className="h-10 w-10 rounded-full object-cover" /><h2 className="text-xl font-semibold">{SITE.name}</h2></div>
+          <p className="mt-3 text-sm text-white/70 leading-relaxed">{SITE.tagline}.</p>
+          <Link to="/booking" className="tap btn-shine mt-4 inline-block bg-saffron text-ink text-sm font-semibold px-5 py-2.5 rounded-md">Book a trip</Link>
         </div>
-
-        {/* Links */}
         <div>
-          <h2 className="font-semibold mb-3 text-white">Quick Links</h2>
-          <ul className="text-sm text-gray-400 space-y-2">
-            <li><a href="#" className="hover:text-white transition">Home</a></li>
-            <li><a href="#" className="hover:text-white transition">Blog</a></li>
-            <li><a href="#" className="hover:text-white transition">Destinations</a></li>
-            <li><a href="#" className="hover:text-white transition">About</a></li>
-            <li><a href="#" className="hover:text-white transition">Contact</a></li>
+          <h3 className="font-semibold mb-3 font-sans">Quick links</h3>
+          <ul className="space-y-2 text-sm">
+            <li><Link to="/" className={link}>Home</Link></li>
+            <li><a href="/#destinations" className={link}>Destinations</a></li>
+            <li><Link to="/fleet" className={link}>Our Fleet</Link></li>
+            <li><Link to="/blog" className={link}>Blog</Link></li>
+            <li><Link to="/about" className={link}>About</Link></li>
+            <li><Link to="/contact" className={link}>Contact</Link></li>
           </ul>
         </div>
-
-        {/* Destinations */}
         <div>
-          <h2 className="font-semibold mb-3 text-white">Top Destinations</h2>
-          <ul className="text-sm text-gray-400 space-y-2">
-            <li className="hover:text-white transition cursor-pointer">Himachal</li>
-            <li className="hover:text-white transition cursor-pointer">Kashmir</li>
-            <li className="hover:text-white transition cursor-pointer">Ladakh</li>
-            <li className="hover:text-white transition cursor-pointer">Char Dham</li>
-            <li className="hover:text-white transition cursor-pointer">Rajasthan</li>
+          <h3 className="font-semibold mb-3 font-sans">Destinations</h3>
+          <ul className="space-y-2 text-sm text-white/70">
+            <li>Himachal</li><li>Kashmir</li><li>Ladakh</li><li>Char Dham</li><li>Rajasthan</li>
           </ul>
         </div>
-
-        {/* Contact */}
         <div>
-          <h2 className="font-semibold mb-3 text-white">Contact</h2>
-
-          <p className="text-sm text-gray-400">📞 7018546930</p>
-<p className="text-sm text-gray-400 mt-1">📩 himalayantravel9@gmail.com</p>
-
+          <h3 className="font-semibold mb-3 font-sans">Contact</h3>
+          <p className="text-sm"><a href={`tel:${SITE.phone}`} className={link}>{SITE.phone}</a></p>
+          <p className="text-sm mt-1"><a href={`mailto:${SITE.email}`} className={link}>{SITE.email}</a></p>
           <div className="flex gap-4 mt-4 text-2xl">
-
-           <a href="https://www.instagram.com/himal_ayantourandtravel" target="_blank">
-  <FaInstagram className="cursor-pointer hover:scale-110 hover:text-pink-500 transition" />
-</a>
-
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=himalayantravel9@gmail.com" target="_blank">
-  <MdEmail className="cursor-pointer hover:scale-110 hover:text-red-400 transition" />
-</a>
-
-<a href="https://wa.me/917018546930" target="_blank">
-  <FaWhatsapp className="cursor-pointer hover:scale-110 hover:text-green-500 transition" />
-</a>
-
+            <a href={SITE.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className={link}><FaInstagram /></a>
+            <a href={`mailto:${SITE.email}`} aria-label="Email" className={link}><MdEmail /></a>
+            <a href={waLink()} target="_blank" rel="noreferrer" aria-label="WhatsApp" className={link}><FaWhatsapp /></a>
           </div>
         </div>
-
       </div>
-
-      {/* Divider */}
-      <div className="w-full h-[1px] bg-gray-700"></div>
-
-      {/* Bottom */}
-      <div className="text-center text-sm text-gray-500 py-4">
-        © 2026 Himalayan Tour & Travels • Designed for unforgettable journeys ✈️
+      <div className="border-t border-white/10 text-center text-sm text-white/50 py-4">
+        © {new Date().getFullYear()} {SITE.name}. All rights reserved.
       </div>
-
-    </div>
+    </footer>
   );
 }

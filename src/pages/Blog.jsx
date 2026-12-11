@@ -1,4 +1,6 @@
+import usePageMeta from "../hooks/usePageMeta";
 export default function Blog() {
+  usePageMeta("Travel blog", "Travel guides and tips for Himachal, Ladakh and the Char Dham Yatra.");
   const blogs = [
     {
       title: "Top 5 Places to Visit in Himachal",
@@ -18,13 +20,8 @@ export default function Blog() {
   ];
 
   return (
-    <div className="w-full flex justify-center px-4 py-10 pt-24">
+    <div className="w-full flex justify-center px-4 py-10 pt-12">
       <div className="w-full max-w-7xl">
-
-        {/* Heading */}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8">
-          Travel Blog
-        </h1>
 
         {/* Blogs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -32,7 +29,7 @@ export default function Blog() {
           {blogs.map((item, i) => (
             <div
               key={i}
-              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition group cursor-pointer"
+              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition"
             >
 
               {/* Image */}
@@ -40,7 +37,7 @@ export default function Blog() {
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="w-full h-48 sm:h-56 object-cover transition duration-500 group-hover:scale-110"
+                  className="w-full h-48 sm:h-56 object-cover "
                 />
               </div>
 
@@ -53,10 +50,6 @@ export default function Blog() {
                 <p className="text-gray-600 text-sm mt-2">
                   {item.desc}
                 </p>
-
-                <button className="mt-3 text-blue-600 font-semibold hover:underline">
-                  Read More →
-                </button>
               </div>
 
             </div>
