@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-// true jab element screen par aaye, false jab poora bahar jaye. Isliye animation har baar dobara chalti hai.
+// Animation sirf upar se neeche scroll karte waqt chalti hai (har baar), neeche se upar jate waqt nahi.
 export default function useInView(threshold = 0.12) {
   const ref = useRef(null);
   const [inView, setInView] = useState(() => typeof IntersectionObserver === "undefined");
@@ -11,7 +11,11 @@ export default function useInView(threshold = 0.12) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.intersectionRatio >= threshold) setInView(true);
-        else if (!e.isIntersecting) setInView(false);
+        else if (!e.isIntersecting) {
+          // Upar nikal gaya = dikhta rahe (scroll-up par animation nahi).
+          // Neeche hai = reset, taaki neeche scroll karne par dobara animate ho.
+          setInView(e.boundingClientRect.top < 0);
+        }
       },
       { threshold: [0, threshold] }
     );

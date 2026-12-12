@@ -50,8 +50,8 @@ export default function Navbar() {
       <header className={`sticky top-0 z-50 bg-white/95 backdrop-blur border-b transition-shadow duration-300 ${scrolled ? "shadow-lg border-transparent" : "border-line"}`}>
         <div className={`max-w-7xl mx-auto px-4 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-14" : "h-16"}`}>
           <Link to="/" className="group flex items-center gap-3">
-            <img src="/images/logo.jpg" alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-transparent group-hover:ring-saffron transition group-hover:rotate-6" />
-            <span className="font-serif font-semibold text-lg text-pine-dark whitespace-nowrap">{SITE.shortName}</span>
+            <img src="/images/bluesky-logo.webp" alt={`${SITE.name} logo`} className="h-12 w-12 object-contain transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" />
+            <span className="lg:hidden xl:inline font-serif font-semibold text-lg text-pine-dark whitespace-nowrap">{SITE.shortName}</span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-7">

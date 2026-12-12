@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="bg-ink text-white mt-0">
       <div className="max-w-7xl mx-auto px-4 py-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
         <div>
-          <div className="flex items-center gap-3"><img src="/images/logo.jpg" alt="" className="h-10 w-10 rounded-full object-cover" /><h2 className="text-xl font-semibold">{SITE.name}</h2></div>
+          <div className="flex items-center gap-3"><img src="/images/bluesky-logo-alt.webp" alt={`${SITE.name} logo`} className="h-20 w-20 object-contain" /><h2 className="text-xl font-semibold">{SITE.name}</h2></div>
           <p className="mt-3 text-sm text-white/70 leading-relaxed">{SITE.tagline}.</p>
           <Link to="/booking" className="tap btn-shine mt-4 inline-block bg-saffron text-ink text-sm font-semibold px-5 py-2.5 rounded-md">Book a trip</Link>
         </div>

@@ -1,8 +1,8 @@
 // Naam badalna ho toh sirf yahin badlo. Poori site apne aap update ho jayegi.
 export const SITE = {
-  name: "Himalayan Tour & Travels",
-  shortName: "Himalayan Travels",
-  tagline: "Your Dream Destination, Our Responsibility",
+  name: "BlueSky Escapes",
+  shortName: "BlueSky Escapes",
+  tagline: "Travel more, live better",
   phone: "7018546930",
   whatsapp: "917018546930",
   email: "himalayantravel9@gmail.com",
